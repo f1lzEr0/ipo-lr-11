@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Преподаватели - Категории</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .table-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 0 auto;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            padding: 18px 15px;
+            text-align: left;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+        
+        th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+        
+        th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #333;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        tr {
+            transition: all 0.3s ease;
+        }
+        
+        tr:hover {
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            transform: translateX(5px);
+        }
+        
+        tr:hover td {
+            color: #667eea;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .teacher-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .category {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+        
+        .category-highest {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+        }
+        
+        .category-first {
+            background: linear-gradient(135deg, #2196F3, #0D47A1);
+            color: white;
+        }
+        
+        .category-second {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+        }
+        
+        .category-none {
+            background: linear-gradient(135deg, #9E9E9E, #616161);
+            color: white;
+        }
+        
+        .category-other {
+            background: linear-gradient(135deg, #9C27B0, #6A1B9A);
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+        }
+        
+        .source-link {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .source-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .table-container {
+                padding: 15px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Преподавательский состав</h1>
+            <p>Информация о квалификационных категориях преподавателей</p>
+        </div>
+        <div class="stats">
+
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>ФИО преподавателя</th>
+                        <th>Квалификационная категория</th>
+                    </tr>
+                </thead>
+                <tbody>
+    
+                    <tr>
+                        <td>1</td>
+                        <td class="teacher-name">Амброжи Наталья Михайловна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>2</td>
+                        <td class="teacher-name">Анципов Евгений Юрьевич</td>
+                        <td><span class="category category-second">Преподаватель  второй квалификационной категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>3</td>
+                        <td class="teacher-name">Барсукова Наталья Валентиновна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>4</td>
+                        <td class="teacher-name">Берговина Анастасия Владимировна</td>
+                        <td><span class="category category-none">Педагог дополнительного образования без категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>5</td>
+                        <td class="teacher-name">Богдановская Ольга Николаевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>6</td>
+                        <td class="teacher-name">Бровка Дионисий Сергеевич</td>
+                        <td><span class="category category-none">Преподаватель без категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>7</td>
+                        <td class="teacher-name">Вайтович Инга Михайловна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>8</td>
+                        <td class="teacher-name">Варицкая Анна Валерьевна</td>
+                        <td><span class="category category-other">Преподаватель</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>9</td>
+                        <td class="teacher-name">Воронько Светлана Владимировна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>10</td>
+                        <td class="teacher-name">Галенко Елена Львовна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>11</td>
+                        <td class="teacher-name">Громыко Наталья Казимировна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>12</td>
+                        <td class="teacher-name">Дорц Надежда Анатольевна</td>
+                        <td><span class="category category-other">Преподаватель</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>13</td>
+                        <td class="teacher-name">Зеленкевич Евгений Александрович</td>
+                        <td><span class="category category-other">Преподаватель</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>14</td>
+                        <td class="teacher-name">Калацкая Татьяна Евгеньевна</td>
+                        <td><span class="category category-second">Преподаватель второй категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>15</td>
+                        <td class="teacher-name">Касперович Светлана Александровна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>16</td>
+                        <td class="teacher-name">Камлюк Виктор Сергеевич</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>17</td>
+                        <td class="teacher-name">Козлова Татьяна Анатольевна</td>
+                        <td><span class="category category-other">Преподаватель</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>18</td>
+                        <td class="teacher-name">Козел Александр Александрович</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>19</td>
+                        <td class="teacher-name">Колинко Наталья Георгиевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>20</td>
+                        <td class="teacher-name">Кохно Тамара Аркадьевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>21</td>
+                        <td class="teacher-name">Круглик Евгений Леонидович</td>
+                        <td><span class="category category-highest">Педагог дополнительного образования высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>22</td>
+                        <td class="teacher-name">Кулецкая Юлия Николаевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>23</td>
+                        <td class="teacher-name">Лебедкина Наталья Викторовна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>24</td>
+                        <td class="teacher-name">Левданская Полина Владимировна</td>
+                        <td><span class="category category-first">Преподаватель  первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>25</td>
+                        <td class="teacher-name">Леус Жанна Владимировна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>26</td>
+                        <td class="teacher-name">Лихачева Ольга Петровна</td>
+                        <td><span class="category category-highest">Педагог-психолог высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>27</td>
+                        <td class="teacher-name">Модель Диана Радиковна</td>
+                        <td><span class="category category-other">Педагог социальный</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>28</td>
+                        <td class="teacher-name">Мурашко Анна Васильевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>29</td>
+                        <td class="teacher-name">Немцева Надежда Александровна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>30</td>
+                        <td class="teacher-name">Перепелкин Анатолий Михайлович</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>31</td>
+                        <td class="teacher-name">Пешкова Галина Дмитриевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>32</td>
+                        <td class="teacher-name">Плаксин Ефим Борисович</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>33</td>
+                        <td class="teacher-name">Плыгавко Мария Александровна</td>
+                        <td><span class="category category-other">Педагог организатор</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>34</td>
+                        <td class="teacher-name">Поклад Татьяна Ивановна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>35</td>
+                        <td class="teacher-name">Прокопович Марина Евгеньевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>36</td>
+                        <td class="teacher-name">Романович Светлана Георгиевна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>37</td>
+                        <td class="teacher-name">Самарская Наталья Витальевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>38</td>
+                        <td class="teacher-name">Самохвал Наталья Николаевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>39</td>
+                        <td class="teacher-name">Северин Александр Владимирович</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>40</td>
+                        <td class="teacher-name">Семенова Лилия Николаевна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>41</td>
+                        <td class="teacher-name">Сергун Тамара Сергеевна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>42</td>
+                        <td class="teacher-name">Скобля Янина Эдуардовна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>43</td>
+                        <td class="teacher-name">Сушкевич Евгения Петровна</td>
+                        <td><span class="category category-other">Преподаватель</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>44</td>
+                        <td class="teacher-name">Тарасова Елена Ивановна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>45</td>
+                        <td class="teacher-name">Тихонович Наталья Викторовна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>46</td>
+                        <td class="teacher-name">Усикова Людмила Николаевна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>47</td>
+                        <td class="teacher-name">Федкевич Диана Андреевна</td>
+                        <td><span class="category category-none">Преподаватель без категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>48</td>
+                        <td class="teacher-name">Фетисова Юлия Борисовна</td>
+                        <td><span class="category category-none">Преподаватель без категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>49</td>
+                        <td class="teacher-name">Хващевская Ольга Николаевна</td>
+                        <td><span class="category category-first">Педагог социальный первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>50</td>
+                        <td class="teacher-name">Хомченко Ирина Ивановна</td>
+                        <td><span class="category category-highest">Преподаватель высшей категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>51</td>
+                        <td class="teacher-name">Шавейко Алла Александровна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                    <tr>
+                        <td>52</td>
+                        <td class="teacher-name">Шаповалова Юлия Викторовна</td>
+                        <td><span class="category category-first">Преподаватель первой категории</span></td>
+                    </tr>
+        
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <a href="data.json" class="source-link" download>
+                📥 Скачать исходные данные (JSON)
+            </a>
+            <p style="margin-top: 20px; opacity: 0.8;">
+                <a href = https://mgkct.minskedu.gov.by/о-колледже/педагогический-коллектив>Оригинальный источник</a>
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Добавляем анимацию при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateX(-20px)';
+                setTimeout(() => {
+                    row.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateX(0)';
+                }, index * 50);
+            });
+        });
+        
+        // Подсветка строк при наведении
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px)';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
+    
